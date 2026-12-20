@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Bottle of Stars</title>
+    <meta name="description"
+        content="Sebuah botol kaca berisi 20 origami lucky stars, masing-masing menyimpan satu pesan.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Latar pemandangan pegunungan pagi (murni CSS) -->
+    <div class="scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="mountain mountain-far"></div>
+        <div class="mist mist-1"></div>
+        <div class="mountain mountain-mid"></div>
+        <div class="mist mist-2"></div>
+        <div class="mountain mountain-near"></div>
+        <div class="mist mist-3"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="trees" id="trees"></div>
+    </div>
+
+    <main class="page">
+
+        <header class="hero">
+            <p class="eyebrow">Mountain morning</p>
+            <h1>A Bottle of Stars</h1>
+            <p class="subtitle">Dua puluh bintang kertas, dua puluh pesan kecil. Pilih satu bintang, lalu buka pesannya.
+            </p>
+
+            <div class="progress glass">
+                <div class="progress-row">
+                    <span class="progress-label">Bintang terbuka</span>
+                    <span class="progress-counter" id="progressCounter">0/20</span>
+                </div>
+                <div class="progress-track" id="progressTrack" role="progressbar"
+                    aria-label="Progres bintang yang sudah dibuka" aria-valuemin="0" aria-valuemax="20"
+                    aria-valuenow="0">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-note" id="progressNote">Pilih satu bintang untuk mulai.</p>
+            </div>
+        </header>
+
+        <section class="stage">
+
+            <!-- Botol kaca -->
+            <div class="bottle-stage">
+                <div class="bottle-float">
+                    <div class="bottle" id="bottle">
+                        <div class="cork"></div>
+                        <div class="bottle-rim"></div>
+                        <div class="bottle-neck">
+                            <span class="glint glint-neck"></span>
+                        </div>
+                        <div class="bottle-body">
+                            <div class="bottle-inner">
+                                <div class="stars" id="stars"></div>
+                            </div>
+                            <span class="glint glint-left"></span>
+                            <span class="glint glint-left-dot"></span>
+                            <span class="glint glint-right"></span>
+                            <span class="glint glint-shoulder"></span>
+                            <span class="glass-base"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottle-shadow"></div>
+                <p class="bottle-hint">Klik sebuah bintang untuk membuka pesannya.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Modal pesan -->
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalCategory">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Tutup pesan">&times;</button>
+            <div class="modal-star" id="modalStar"></div>
+            <p class="modal-category" id="modalCategory">
+                <span class="swatch" id="modalSwatch"></span>
+                <span id="modalCategoryText"></span>
+            </p>
+            <p class="modal-message" id="modalMessage"></p>
+            <button type="button" class="modal-done" id="modalDone">Tutup</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
